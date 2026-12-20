@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Document local setup, environment variables, public deployment, the licensed
+  Forge CP checklist, Git automation, verification and the Aardvark SEO swap.
 - Verify preview protection in responses and full-cache files with and without SEO
   Pro, and preserve editor noindex settings in production.
 - Prefix CP Git commits with `[BOT]` and add a disposable local proof of an

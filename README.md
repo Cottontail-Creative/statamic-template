@@ -1,25 +1,278 @@
 # Statamic template
 
-Minimal site scaffold based on Statamic skeleton v6.5.6, using PHP 8.4,
-Node 24, pnpm 12, Pest 5 and the Cottontail Statamic kit.
+A minimal, unstyled Statamic 6 site using the [Cottontail Statamic kit](https://github.com/Cottontail-Creative/statamic-kit).
+It starts with home `/`, a content page `/about`, one dated entry `/blog/welcome`,
+and a custom 404. Tailwind is installed through Vite; the fixture has no component
+library, design tokens or client-side behavior. SEO Pro supplies metadata and the sitemap.
+
+This repository is a GitHub template: copying it creates an independent site.
+Template updates do not propagate into existing sites. Kit releases and the shared
+CI workflow reach sites through Renovate.
+
+## Create a site
+
+Check `gh auth status` first: `aidanweltner` must be the active account. From the
+Cottontail workspace, substitute the new repository name:
+
+```sh
+gh repo create Cottontail-Creative/example-com --private --template Cottontail-Creative/statamic-template
+git clone aidanweltner:Cottontail-Creative/example-com.git sites/herd/example-com
+cd sites/herd/example-com
+```
+
+Add the site to the workspace's `sites.yaml` as `type: cms`. Follow the workspace
+rules and the site's migration plan before replacing fixture content or deploying.
+
+## Local setup
+
+Use Herd PHP 8.4, Composer, Node 24 (`.nvmrc`) and pnpm 12 (the exact version is
+in `package.json`). No database or external service is required. The skeleton is
+`statamic/statamic` v6.5.6; application versions are locked in `composer.lock`.
 
 ```sh
 herd composer install
 cp .env.example .env
 herd php artisan key:generate
 nvm use
+corepack enable
 pnpm install --frozen-lockfile
 pnpm build
 herd php vendor/bin/pest
-herd php artisan serve
+herd php artisan serve --host=127.0.0.1 --port=8000
 ```
 
-Use `pnpm dev` in a second terminal for frontend development.
-Local editing uses `CP_ENABLED=true`, `SITE_ENV=preview` and disabled static
-caching. Pro is controlled only by `STATAMIC_PRO_ENABLED` and defaults off.
-The kit defaults to full static caching when no override is set.
+Only copy `.env.example` on first setup. Its `APP_URL` is `http://localhost:8000`.
+Run `pnpm dev` in another terminal while editing frontend files. To create a local
+editor, run `herd php please make:user`, then visit `/cp`. Credentials stay local.
 
-Do not restore `public/robots.txt`: it would bypass the kit's preview route.
+In this workspace, sites under the already parked `sites/herd/` path are also
+available as `<folder>.test`; set `APP_URL` accordingly. The kit template itself
+can run through `artisan serve`. Do not change Herd links, parked paths, PHP
+versions or global settings as part of setup.
 
-During initial consumer validation the kit uses `dev-main`. The release
-handoff changes this to `^0.1.0` and refreshes the lockfile after tagging.
+The checked-in example enables the local CP, uses preview protection and disables
+static caching so content changes appear immediately. When changing environment
+settings, clear cached config. If full caching was previously enabled, clear it
+before switching strategies so old HTML cannot bypass PHP:
+
+```sh
+herd php artisan config:clear
+STATAMIC_STATIC_CACHING_STRATEGY=full herd php please static:clear
+herd php artisan optimize:clear
+```
+
+## Environment variables
+
+`SITE_ENV` controls indexing independently of Laravel's `APP_ENV`. Only the exact
+value `production` disables the kit's preview protection. Unset, empty, `preview`
+and differently cased values stay protected. The kit injects `noindex, nofollow`
+into HTML, including full-cache files, and serves disallow-all `/robots.txt`.
+Crawler directives do not replace access control.
+
+| Variable | Local editing | Public runtime | Forge editing CP |
+| --- | --- | --- | --- |
+| `SITE_ENV` | `preview` | `preview` until approved cutover; then `production` | `preview` |
+| `APP_ENV` | `local` | `production` | `production` |
+| `APP_DEBUG` | `true` | `false` | `false` |
+| `APP_URL` | Local origin | Actual public origin, including Cloud's preview origin before cutover | CP origin |
+| `APP_KEY` | Generate locally | Set securely per deployment | Set securely per deployment |
+| `CP_ENABLED` | `true` | Explicitly `false` | `true` |
+| `STATAMIC_PRO_ENABLED` | `false`, or `true` for local Pro development | `false` for this Core-compatible frontend | `true`, with a site license |
+| `STATAMIC_LICENSE_KEY` | Not needed for local trial | Required if using licensed Pro here | Required site license |
+| `STATAMIC_STATIC_CACHING_STRATEGY` | Literal `null` | `full` | `full` when using the kit deploy stub |
+| `CACHE_STORE` / `SESSION_DRIVER` | `file` | `file` | `file` |
+| `QUEUE_CONNECTION` | `sync` | `sync` | `sync` for the zero-delay setup below |
+| `MAIL_MAILER` | `log` | Configure only if the site needs outbound mail | Configure if password-reset mail is required |
+
+The kit defaults CP and Pro off and static caching to `full`; `.env.example`
+overrides CP/caching for local use. Its names are `CP_ENABLED` and
+`STATAMIC_PRO_ENABLED`; there is no `STATAMIC_CP_ENABLED` setting. Keep revisions,
+GraphQL and the REST API off unless deliberately needed. Configure production
+mail and addon license credentials through deployment secrets, never in Git.
+
+Do not restore `public/robots.txt`: a web server would serve it before the kit's
+preview route. A regression test enforces its absence. In production the kit steps
+aside. Neither this fixture nor SEO Pro supplies a production robots endpoint, so
+it currently returns 404; a real site may add its own production-only application
+route and sitemap policy. Keep it out of a static `public/robots.txt` file.
+
+Changing `SITE_ENV` requires clearing/rebuilding configuration, routes and full
+HTML caches before serving the new environment. Never share cached HTML between
+production and previews.
+
+## Editing, SEO and tests
+
+Pages and blog entries live under `content/collections/`; blueprints and Antlers
+templates live under `resources/`. The layout renders `{{ seo_pro:meta }}`.
+Entry-specific SEO values are nested under `seo`, for example `seo.description`.
+Configure site/collection defaults in SEO Pro's CP screens; migrate existing SEO
+deliberately, preserving URLs or adding redirects. Each live site needs its own
+paid addon license. See [SEO Pro documentation](https://statamic.com/addons/statamic/seo-pro/docs).
+
+```sh
+herd composer validate --strict
+herd composer audit
+herd composer lint
+pnpm build
+SITE_ENV=preview herd php vendor/bin/pest --fail-on-warning
+SITE_ENV=production herd php vendor/bin/pest --fail-on-warning
+```
+
+The sitemap smoke test uses the kit's `SmokeTestsSitemap` trait to request every
+sitemap URL through the test kernel and require HTTP 200. Keep it: `static:warm`
+can exit successfully even when an individual request failed. Fixture tests also
+check rendered metadata, canonicals and the 404 response.
+
+The shared CI builds assets, audits Composer, runs Pint/Pest, warms the full cache
+and verifies preview protection. Production runs Unlighthouse with a budget of 90.
+Two additional jobs physically remove SEO Pro and its layout tag in disposable
+checkouts, then repeat preview/production protection checks. These tests inspect
+real HTML cache files. The editor-specific noindex assertion is skipped only in
+the addon-free jobs. CP and Pro are disabled in ordinary tests.
+
+To reproduce the authenticated CP Git integration proof locally:
+
+```sh
+bash scripts/verify-git-integration.sh /private/tmp/statamic-template-proof
+```
+
+This needs Herd and Git. It creates a new temporary checkout and bare remote,
+enables Pro and synchronous automatic Git commits only there, sends a CP content
+save, and checks the pushed commit and `[BOT]` deploy early exit. It prints the
+disposable paths and commit evidence and leaves them for inspection. It does not
+push to GitHub or change the source checkout. Run it through this script, not by
+invoking the Integration test directly. Ordinary Pest runs exclude that directory.
+
+## Laravel Cloud public runtime
+
+This is a deployment runbook, not an instruction to change hosting while building
+the template. Workspace agents use only the Laravel Cloud MCP and first read its
+`prepare-laravel-application`, `environment-variables` and `deploy-application`
+skills. No database, cache service, bucket or WebSocket resource is required.
+
+1. Create one application named exactly like the site repo. Use a `production`
+   environment tracking `main`, PHP 8.4, the smallest Flex instance, hibernation on,
+   and autoscaling **None** on one instance. Serve the PHP application from `public/`.
+2. Configure the public-runtime variables above, initially `SITE_ENV=preview` and
+   `APP_URL` equal to Cloud's assigned origin. Keep `CP_ENABLED=false` explicit.
+   Provide `APP_KEY` securely. Use the `.nvmrc` Node version and the packageManager
+   pnpm pin for the asset build.
+3. Install/build with `composer install --no-dev --prefer-dist --no-interaction
+   --optimize-autoloader`, `pnpm install --frozen-lockfile`, and `pnpm build`.
+   Generate fresh application/config/route caches for that deployment's environment.
+   Clear old static HTML and the Stache before the new environment serves traffic.
+4. Once the application's configured URL is reachable, run `php please stache:warm`
+   and `php please static:warm`. A first deployment cannot warm an unreachable URL
+   during its build. Check every expected route and the generated `public/static/`
+   files, not only the warmer's exit status. Configure the web server's full-measure
+   cache rewrite behavior as described in [Statamic static caching](https://statamic.dev/static-caching).
+5. Verify preview HTML includes noindex/nofollow, robots disallows all, and `/cp`
+   returns 404. Keep this non-indexable state until the site's approved cutover.
+6. At cutover, with Aidan's go-ahead for that site, use the MCP `add-custom-domain`
+   skill, update `APP_URL`, and set `SITE_ENV=production`. Clear/rebuild caches.
+   Aidan changes DNS; then verify certificate, live URLs, sitemap and indexing policy.
+
+Only production may be indexable. Preview environments use their own URL and
+independent caches. This template has no GitHub Actions deployment job.
+
+## Forge CP checklist
+
+These are setup tasks for the licensed editing server. Aidan owns the server,
+domain/DNS, Cloudflare zone and Access policy. The template does not provision them.
+
+- [ ] License **Statamic Pro for every live editing CP** and license the site's SEO
+  addon. Set `STATAMIC_PRO_ENABLED=true` and `STATAMIC_LICENSE_KEY` securely. Git
+  automation is a Pro feature; see [licensing](https://statamic.dev/getting-started/licensing)
+  and [Git automation](https://statamic.dev/control-panel/git-automation).
+- [ ] Set up a PHP 8.4 Forge site with an ordinary, persistent checkout and `public/`
+  web root. The kit stub rejects release-directory deployments because pending CP
+  edits must remain in the same checkout. Use Node 24/pnpm 12 to build assets.
+- [ ] Arrange the `cp.` hostname, certificate and Cloudflare Access through Aidan.
+  Set `APP_URL` to that origin, `APP_ENV=production`, `APP_DEBUG=false`,
+  `SITE_ENV=preview`, `CP_ENABLED=true`, and static caching to `full`.
+- [ ] Give the server a write-enabled deploy key for this one site's repository.
+  Check out `main` with an `origin/main` upstream. The server needs working Git
+  identity settings and write access to tracked content and storage directories.
+- [ ] Install Composer dependencies and build Vite assets. Create the site's editor
+  through `php please make:user` and configure mail if password reset is needed.
+- [ ] Configure the Git variables below. Keep the template's `[BOT]` commit subject
+  prefix and review `config/statamic/git.php` tracked paths for any new content/addon
+  storage. Never include `.env`, keys, logs or caches in those paths.
+- [ ] Copy `vendor/cottontail/statamic-kit/stubs/deploy.sh` into the Forge deploy
+  script. Add the site's pnpm install/build at its marked frontend-build location.
+  The stub exits for `[BOT]`; otherwise it flushes pending CP changes with
+  `please git:commit`, pulls with rebase, installs dependencies, clears caches and
+  warms static pages. Arrange authorized server-to-CP HTTP access through Access
+  for the warmer. The stub requires caching enabled: `static:warm` exits 1 when
+  the strategy is `null`. Verify cache invalidation after content edits.
+- [ ] Make a test CP save, confirm its `[BOT]` commit reaches GitHub and the public
+  Cloud deployment updates. Confirm the Forge deploy for that subject exits early.
+  Resolve rejected pushes or rebase conflicts explicitly; never force-push or reset
+  away pending edits. Back up the persistent checkout and non-Git assets.
+
+| Git variable | Zero-delay CP setup | Purpose |
+| --- | --- | --- |
+| `STATAMIC_GIT_ENABLED` | `true` | Enable integration; leave false on public Cloud |
+| `STATAMIC_GIT_AUTOMATIC` | `true` | Commit content saves automatically |
+| `STATAMIC_GIT_PUSH` | `true` | Push the resulting commits |
+| `STATAMIC_GIT_DISPATCH_DELAY` | `0` | Delay in **minutes**; sync queues cannot delay |
+| `STATAMIC_GIT_QUEUE_CONNECTION` | `sync` | Explicit queue connection |
+| `STATAMIC_GIT_USER_NAME` | Set per deployment | Fallback commit author name |
+| `STATAMIC_GIT_USER_EMAIL` | Set per deployment | Fallback author address; do not commit real addresses here |
+| `STATAMIC_GIT_BINARY` | Optional; defaults to `git` | Override the executable path if needed |
+
+Authenticated users supply commit authors by default; the configured identity is
+the fallback. For delayed/coalesced commits, configure a queue supporting delays
+and its worker before choosing a nonzero delay. The template has no `content:sync`
+command. Any local-only Core site can enable Pro locally for CP features, but its
+public frontend must not depend on Pro-only multisite, REST or GraphQL features.
+
+## Swap SEO Pro for Aardvark SEO
+
+Do this in the new site's repository with its own addon license, before cutover
+or as a separately reviewed SEO change. The kit does not depend on either addon.
+
+```sh
+herd composer remove statamic/seo-pro
+herd composer require 'justkidding96/aardvark-seo:^6.0'
+herd php artisan vendor:publish --provider='Justkidding96\AardvarkSeo\ServiceProvider'
+```
+
+Replace `{{ seo_pro:meta }}` with `{{ aardvark-seo:head }}`. Add Aardvark's body
+and footer tags in the locations specified by its [documentation](https://statamic.com/addons/justkidding96/aardvark-seo/docs).
+Migrate entry/default SEO values and redirects explicitly; the two addons' stored
+fields are not interchangeable. Review generated titles, descriptions, canonicals,
+robots directives and `/sitemap.xml` against the old output.
+
+For CP Git synchronization, add `storage_path('statamic/addons/aardvark-seo')` to
+`config/statamic/git.php` paths. Adjust `storage/statamic/.gitignore` so the parent
+and addon data directory can be tracked while other storage stays ignored:
+
+```gitignore
+/*
+!/.gitignore
+!/addons/
+/addons/*
+!/addons/aardvark-seo/
+```
+
+Review the staged addon data for credentials and private content. Update the
+SEO-specific fixture assertions and addon-removal job for the chosen addon; retain
+the sitemap trait, static robots-file guard and preview/full-cache assertions.
+Run preview and production checks, including a fresh-checkout build. The template
+proves SEO Pro and no-addon operation; it does not claim an Aardvark migration has
+been executed. No addon swap should change the kit's preview behavior.
+
+## Dependencies and releases
+
+The Composer repository entry includes both `type: vcs` and the name
+`cottontail/statamic-kit`, which lets Renovate identify the public Git dependency.
+During initial consumer validation it requires `dev-main`; shared CI uses `@main`.
+At wave-3 tagging change the kit constraint to `^0.1.0`, refresh `composer.lock`,
+and change CI to exact `@v0.1.0`, then rerun all checks. No tokens are needed to
+install the public kit. Do not distribute the initial template as a tagged release
+until these switches and green consumer CI are complete.
+
+`renovate.json` extends `github>Cottontail-Creative/renovate-config`. Keep both
+lockfiles, `.nvmrc`, the exact pnpm packageManager pin and the shared CI caller.
+See [CHANGELOG.md](CHANGELOG.md) and [RELEASING.md](RELEASING.md).

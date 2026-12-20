@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Pick up the kit's production robots endpoint, Laravel-route preview protection
+  and deploy safety checks, with conditional static-cache warming on the CP server.
+- Default the control panel off in site config and remove blank Git identity
+  overrides so the nonempty bot fallback works for automated commits.
+- Verify the production robots body and absolute sitemap URL in the fixture.
 - Document local setup, environment variables, public deployment, the licensed
   Forge CP checklist, Git automation, verification and the Aardvark SEO swap.
 - Verify preview protection in responses and full-cache files with and without SEO

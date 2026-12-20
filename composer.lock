@@ -347,12 +347,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/Cottontail-Creative/statamic-kit.git",
-                "reference": "c48e01799feb9339d583bcd2a91855a9cb1823d2"
+                "reference": "ed6205181193248d9b9f4a9b2f63601a25bcc78b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Cottontail-Creative/statamic-kit/zipball/c48e01799feb9339d583bcd2a91855a9cb1823d2",
-                "reference": "c48e01799feb9339d583bcd2a91855a9cb1823d2",
+                "url": "https://api.github.com/repos/Cottontail-Creative/statamic-kit/zipball/ed6205181193248d9b9f4a9b2f63601a25bcc78b",
+                "reference": "ed6205181193248d9b9f4a9b2f63601a25bcc78b",
                 "shasum": ""
             },
             "require": {
@@ -404,7 +404,7 @@
                 "source": "https://github.com/Cottontail-Creative/statamic-kit/tree/main",
                 "issues": "https://github.com/Cottontail-Creative/statamic-kit/issues"
             },
-            "time": "2026-12-20T06:43:52+00:00"
+            "time": "2026-12-20T10:03:55+00:00"
         },
         {
             "name": "dasprid/enum",

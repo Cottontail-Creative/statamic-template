@@ -79,7 +79,7 @@ Crawler directives do not replace access control.
 | `CP_ENABLED` | `true` | Explicitly `false` | `true` |
 | `STATAMIC_PRO_ENABLED` | `false`, or `true` for local Pro development | `false` for this Core-compatible frontend | `true`, with a site license |
 | `STATAMIC_LICENSE_KEY` | Not needed for local trial | Required if using licensed Pro here | Required site license |
-| `STATAMIC_STATIC_CACHING_STRATEGY` | Literal `null` | `full` | `full` when using the kit deploy stub |
+| `STATAMIC_STATIC_CACHING_STRATEGY` | Literal `null` | `full` | Literal `null` (caching disabled) |
 | `CACHE_STORE` / `SESSION_DRIVER` | `file` | `file` | `file` |
 | `QUEUE_CONNECTION` | `sync` | `sync` | `sync` for the zero-delay setup below |
 | `MAIL_MAILER` | `log` | Configure only if the site needs outbound mail | Configure if password-reset mail is required |
@@ -91,10 +91,12 @@ GraphQL and the REST API off unless deliberately needed. Configure production
 mail and addon license credentials through deployment secrets, never in Git.
 
 Do not restore `public/robots.txt`: a web server would serve it before the kit's
-preview route. A regression test enforces its absence. In production the kit steps
-aside. Neither this fixture nor SEO Pro supplies a production robots endpoint, so
-it currently returns 404; a real site may add its own production-only application
-route and sitemap policy. Keep it out of a static `public/robots.txt` file.
+route. A regression test enforces its absence. The kit serves disallow-all on
+previews and allow-all in production, with an absolute `Sitemap:` line pointing
+to `/sitemap.xml`. Set `COTTONTAIL_SITEMAP_URL` to override that sitemap URL
+(`cottontail-kit.robots.sitemap` in config). A site taking over robots routing can
+disable `cottontail-kit.robots.enabled`; keep its policy in application routes,
+never a static `public/robots.txt` file.
 
 Changing `SITE_ENV` requires clearing/rebuilding configuration, routes and full
 HTML caches before serving the new environment. Never share cached HTML between
@@ -189,7 +191,8 @@ domain/DNS, Cloudflare zone and Access policy. The template does not provision t
   edits must remain in the same checkout. Use Node 24/pnpm 12 to build assets.
 - [ ] Arrange the `cp.` hostname, certificate and Cloudflare Access through Aidan.
   Set `APP_URL` to that origin, `APP_ENV=production`, `APP_DEBUG=false`,
-  `SITE_ENV=preview`, `CP_ENABLED=true`, and static caching to `full`.
+  `SITE_ENV=preview`, `CP_ENABLED=true`, and
+  `STATAMIC_STATIC_CACHING_STRATEGY=null` to disable caching on the editing server.
 - [ ] Give the server a write-enabled deploy key for this one site's repository.
   Check out `main` with an `origin/main` upstream. The server needs working Git
   identity settings and write access to tracked content and storage directories.
@@ -201,10 +204,10 @@ domain/DNS, Cloudflare zone and Access policy. The template does not provision t
 - [ ] Copy `vendor/cottontail/statamic-kit/stubs/deploy.sh` into the Forge deploy
   script. Add the site's pnpm install/build at its marked frontend-build location.
   The stub exits for `[BOT]`; otherwise it flushes pending CP changes with
-  `please git:commit`, pulls with rebase, installs dependencies, clears caches and
-  warms static pages. Arrange authorized server-to-CP HTTP access through Access
-  for the warmer. The stub requires caching enabled: `static:warm` exits 1 when
-  the strategy is `null`. Verify cache invalidation after content edits.
+  `please git:commit` and stops if that command is unavailable or leaves uncommitted
+  changes. It pulls with rebase, pushes any remaining local commits, installs
+  dependencies and clears caches. It warms static pages only when a caching
+  strategy is configured; the uncached CP setup skips warming.
 - [ ] Make a test CP save, confirm its `[BOT]` commit reaches GitHub and the public
   Cloud deployment updates. Confirm the Forge deploy for that subject exits early.
   Resolve rejected pushes or rebase conflicts explicitly; never force-push or reset
@@ -221,8 +224,11 @@ domain/DNS, Cloudflare zone and Access policy. The template does not provision t
 | `STATAMIC_GIT_USER_EMAIL` | Set per deployment | Fallback author address; do not commit real addresses here |
 | `STATAMIC_GIT_BINARY` | Optional; defaults to `git` | Override the executable path if needed |
 
-Authenticated users supply commit authors by default; the configured identity is
-the fallback. For delayed/coalesced commits, configure a queue supporting delays
+Authenticated users supply commit authors by default. Set nonempty
+`STATAMIC_GIT_USER_NAME` and `STATAMIC_GIT_USER_EMAIL` on the CP server, or leave
+both unset to use the template's `Content Bot <content-bot@example.invalid>`
+fallback. Blank values override the fallback and can make Git commits fail.
+For delayed/coalesced commits, configure a queue supporting delays
 and its worker before choosing a nonzero delay. The template has no `content:sync`
 command. Any local-only Core site can enable Pro locally for CP features, but its
 public frontend must not depend on Pro-only multisite, REST or GraphQL features.

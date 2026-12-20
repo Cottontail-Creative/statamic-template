@@ -57,10 +57,11 @@ it('protects rendered and full-cache HTML only outside production', function (st
     }
 })->with(['/', '/about', '/blog/welcome']);
 
-it('blocks robots on previews and leaves production routing to the site', function () {
+it('blocks robots on previews and advertises the production sitemap', function () {
     if (config('cottontail-kit.site_env') === 'production') {
-        // Neither the fixture nor SEO Pro defines a production robots endpoint.
-        $this->get('/robots.txt')->assertNotFound()->assertDontSee('Disallow: /');
+        $this->get('/robots.txt')->assertOk()
+            ->assertHeader('Content-Type', 'text/plain; charset=UTF-8')
+            ->assertContent("User-agent: *\nAllow: /\nSitemap: ".url('/sitemap.xml')."\n");
     } else {
         $this->get('/robots.txt')->assertOk()
             ->assertHeader('Content-Type', 'text/plain; charset=UTF-8')

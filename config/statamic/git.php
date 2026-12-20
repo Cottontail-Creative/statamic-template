@@ -92,8 +92,8 @@ return [
     'use_authenticated' => true,
 
     'user' => [
-        'name' => env('STATAMIC_GIT_USER_NAME', 'Spock'),
-        'email' => env('STATAMIC_GIT_USER_EMAIL', 'spock@example.com'),
+        'name' => env('STATAMIC_GIT_USER_NAME', 'Content Bot'),
+        'email' => env('STATAMIC_GIT_USER_EMAIL', 'content-bot@example.invalid'),
     ],
 
     /*

@@ -2,12 +2,19 @@
 <html lang="{{ site:short_locale }}">
     <head>
         <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>{{ (title ?? site:name) | sanitize }}</title>
-        {{ vite src="resources/js/site.js|resources/css/site.css" }}
+        {{ seo_pro:meta }}
+        {{ vite src="resources/css/site.css" }}
     </head>
-    <body class="antialiased bg-zinc-100 font-sans leading-normal text-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
-        {{ template_content }}
+    <body>
+        <header>
+            <nav aria-label="Main navigation">
+                <a href="/">Home</a>
+                <a href="/about">About</a>
+            </nav>
+        </header>
+        <main id="main-content">
+            {{ template_content }}
+        </main>
     </body>
 </html>

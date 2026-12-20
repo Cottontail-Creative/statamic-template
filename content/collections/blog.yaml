@@ -1,0 +1,11 @@
+title: Blog
+template: blog/show
+layout: layout
+blueprints:
+  - post
+route: '/blog/{slug}'
+date: true
+sort_dir: desc
+date_behavior:
+  past: public
+  future: private

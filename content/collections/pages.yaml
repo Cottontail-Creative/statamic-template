@@ -1,4 +1,8 @@
 title: Pages
+template: default
+layout: layout
+blueprints:
+  - page
 structure:
   root: true
 route: '{parent_uri}/{slug}'

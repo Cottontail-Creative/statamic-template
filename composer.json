@@ -11,10 +11,11 @@
     ],
     "require": {
         "php": "^8.4",
+        "cottontail/statamic-kit": "dev-main",
         "laravel/framework": "^13.17",
         "laravel/tinker": "^3.0",
         "statamic/cms": "^6.45",
-        "cottontail/statamic-kit": "dev-main"
+        "statamic/seo-pro": "^7.17"
     },
     "require-dev": {
         "laravel/pint": "^1.33",

@@ -20,6 +20,10 @@ trait CreatesApplication
 
         $app->make(Kernel::class)->bootstrap();
 
+        if (! $app['config']->get('app.key')) {
+            $app['config']->set('app.key', 'base64:'.base64_encode(random_bytes(32)));
+        }
+
         return $app;
     }
 }

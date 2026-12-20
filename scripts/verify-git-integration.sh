@@ -21,12 +21,14 @@ mkdir -p tests/Integration
 cp "$source_dir/tests/Integration/GitIntegrationTest.php" tests/Integration/
 cp "$source_dir/config/statamic/git.php" config/statamic/git.php
 cp "$source_dir/phpunit.xml" phpunit.xml
+cp "$source_dir/composer.json" composer.json
+cp "$source_dir/composer.lock" composer.lock
 cat > users/editor@example.invalid.yaml <<'YAML'
 id: 9eaf5920-d432-4ef6-9798-a38dd21e2128
 name: Fixture editor
 super: true
 YAML
-git add tests/Integration/GitIntegrationTest.php config/statamic/git.php phpunit.xml users/editor@example.invalid.yaml
+git add tests/Integration/GitIntegrationTest.php config/statamic/git.php phpunit.xml composer.json composer.lock users/editor@example.invalid.yaml
 git commit -m 'Prepare disposable CP Git integration fixture'
 git push --set-upstream origin main
 herd composer install --prefer-dist --no-interaction

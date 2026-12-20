@@ -11,8 +11,7 @@ permissions:
 
 jobs:
   ci:
-    # Initial consumer validation; release handoff pins the published v0.1.0 tag.
-    uses: Cottontail-Creative/ci/.github/workflows/statamic.yml@main
+    uses: Cottontail-Creative/ci/.github/workflows/statamic.yml@v0.1.0
     with:
       php-version: '8.4'
       budget: 90

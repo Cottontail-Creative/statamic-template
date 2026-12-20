@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Use the v0.1.0 Statamic kit release and exact shared CI tag, retaining stable
+  Composer resolution and verifying the tagged kit in the CP Git integration proof.
 - Pick up the kit's production robots endpoint, Laravel-route preview protection
   and deploy safety checks, with conditional static-cache warming on the CP server.
 - Default the control panel off in site config and remove blank Git identity

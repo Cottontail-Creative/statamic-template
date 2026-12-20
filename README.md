@@ -273,11 +273,10 @@ been executed. No addon swap should change the kit's preview behavior.
 
 The Composer repository entry includes both `type: vcs` and the name
 `cottontail/statamic-kit`, which lets Renovate identify the public Git dependency.
-During initial consumer validation it requires `dev-main`; shared CI uses `@main`.
-At wave-3 tagging change the kit constraint to `^0.1.0`, refresh `composer.lock`,
-and change CI to exact `@v0.1.0`, then rerun all checks. No tokens are needed to
-install the public kit. Do not distribute the initial template as a tagged release
-until these switches and green consumer CI are complete.
+The kit constraint is `^0.1.0`, with its resolved release recorded in
+`composer.lock`; shared CI uses the exact `@v0.1.0` tag. No tokens are needed to
+install the public kit. Keep Composer's stable minimum stability and update the
+lockfile when changing the kit constraint.
 
 `renovate.json` extends `github>Cottontail-Creative/renovate-config`. Keep both
 lockfiles, `.nvmrc`, the exact pnpm packageManager pin and the shared CI caller.

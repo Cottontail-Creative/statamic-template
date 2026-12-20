@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "e25bbf20b5ff69bc40995d37b2d2f969",
+    "content-hash": "361230d8cabdbceb2b7070a9936b2ca2",
     "packages": [
         {
             "name": "ajthinking/archetype",
@@ -343,16 +343,16 @@
         },
         {
             "name": "cottontail/statamic-kit",
-            "version": "dev-main",
+            "version": "v0.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Cottontail-Creative/statamic-kit.git",
-                "reference": "ed6205181193248d9b9f4a9b2f63601a25bcc78b"
+                "reference": "e923de2859e0ff855decaa933e10cb5ed0f6c2fc"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Cottontail-Creative/statamic-kit/zipball/ed6205181193248d9b9f4a9b2f63601a25bcc78b",
-                "reference": "ed6205181193248d9b9f4a9b2f63601a25bcc78b",
+                "url": "https://api.github.com/repos/Cottontail-Creative/statamic-kit/zipball/e923de2859e0ff855decaa933e10cb5ed0f6c2fc",
+                "reference": "e923de2859e0ff855decaa933e10cb5ed0f6c2fc",
                 "shasum": ""
             },
             "require": {
@@ -366,7 +366,6 @@
                 "pestphp/pest": "^5.4",
                 "roave/security-advisories": "dev-latest"
             },
-            "default-branch": true,
             "type": "library",
             "extra": {
                 "laravel": {
@@ -401,10 +400,10 @@
             ],
             "description": "Shared configuration, preview protection and testing for Cottontail Statamic sites.",
             "support": {
-                "source": "https://github.com/Cottontail-Creative/statamic-kit/tree/main",
+                "source": "https://github.com/Cottontail-Creative/statamic-kit/tree/v0.1.0",
                 "issues": "https://github.com/Cottontail-Creative/statamic-kit/issues"
             },
-            "time": "2026-12-20T10:03:55+00:00"
+            "time": "2026-12-20T10:22:36+00:00"
         },
         {
             "name": "dasprid/enum",
@@ -14217,7 +14216,6 @@
     "aliases": [],
     "minimum-stability": "stable",
     "stability-flags": {
-        "cottontail/statamic-kit": 20,
         "roave/security-advisories": 20
     },
     "prefer-stable": true,

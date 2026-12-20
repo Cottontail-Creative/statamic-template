@@ -1,0 +1,19 @@
+{
+  "name": "cottontail-statamic-template",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.30.1",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "tailwindcss": "^4.3.5",
+    "laravel-vite-plugin": "^3.2.1",
+    "vite": "^8.4.4"
+  }
+}

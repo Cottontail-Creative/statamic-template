@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Verify preview protection in responses and full-cache files with and without SEO
+  Pro, and preserve editor noindex settings in production.
+- Prefix CP Git commits with `[BOT]` and add a disposable local proof of an
+  authenticated CP save committing/pushing and the deploy stub exiting early.
 - Remove the unused Unit suite declaration so Pest runs in fresh Git checkouts.
 - Run the shared Statamic CI workflow for preview and production, including the
   90-point production Unlighthouse budget.

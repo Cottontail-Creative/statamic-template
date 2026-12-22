@@ -143,6 +143,26 @@ disposable paths and commit evidence and leaves them for inspection. It does not
 push to GitHub or change the source checkout. Run it through this script, not by
 invoking the Integration test directly. Ordinary Pest runs exclude that directory.
 
+## Forms and full-measure caching
+
+Exclude pages containing Statamic forms from full-measure static caching.
+Otherwise the post-submit redirect can serve cached HTML, so flashed success
+messages and validation errors never render. In `config/statamic/static_caching.php`,
+set the exclusion to the site's actual form URL, for example:
+
+```php
+'exclude' => [
+    'class' => null,
+    'urls' => ['/contact'],
+],
+```
+
+Alternatively, wrap the form's dynamic feedback in `{{ nocache }} ... {{ /nocache }}`.
+After changing exclusions, clear existing static HTML with `php please static:clear`.
+Verify both a successful submission and validation errors after a cached-page visit.
+The aidanweltner-com pilot (commit `0249423`, `tests/Feature/ContactFormTest.php`)
+confirmed the exclusion approach.
+
 ## Laravel Cloud public runtime
 
 This is a deployment runbook, not an instruction to change hosting while building
@@ -151,26 +171,43 @@ the template. Workspace agents use only the Laravel Cloud MCP and first read its
 skills. No database, cache service, bucket or WebSocket resource is required.
 
 1. Create one application named exactly like the site repo. Use a `production`
-   environment tracking `main`, PHP 8.4, the smallest Flex instance, hibernation on,
+   environment tracking `main`, the smallest Flex instance, hibernation on,
    and autoscaling **None** on one instance. Serve the PHP application from `public/`.
+   Set Cloud's PHP version to match `composer.json` and Node to match `.nvmrc`;
+   use the exact `packageManager` pnpm pin.
 2. Configure the public-runtime variables above, initially `SITE_ENV=preview` and
    `APP_URL` equal to Cloud's assigned origin. Keep `CP_ENABLED=false` explicit.
-   Provide `APP_KEY` securely. Use the `.nvmrc` Node version and the packageManager
-   pnpm pin for the asset build.
-3. Install/build with `composer install --no-dev --prefer-dist --no-interaction
-   --optimize-autoloader`, `pnpm install --frozen-lockfile`, and `pnpm build`.
-   Generate fresh application/config/route caches for that deployment's environment.
-   Clear old static HTML and the Stache before the new environment serves traffic.
-4. Once the application's configured URL is reachable, run `php please stache:warm`
-   and `php please static:warm`. A first deployment cannot warm an unreachable URL
-   during its build. Check every expected route and the generated `public/static/`
-   files, not only the warmer's exit status. Configure the web server's full-measure
-   cache rewrite behavior as described in [Statamic static caching](https://statamic.dev/static-caching).
-5. Verify preview HTML includes noindex/nofollow, robots disallows all, and `/cp`
-   returns 404. Keep this non-indexable state until the site's approved cutover.
-6. At cutover, with Aidan's go-ahead for that site, use the MCP `add-custom-domain`
-   skill, update `APP_URL`, and set `SITE_ENV=production`. Clear/rebuild caches.
-   Aidan changes DNS; then verify certificate, live URLs, sitemap and indexing policy.
+   Provide `APP_KEY` securely. Set the environment's response-header robots tag
+   to `noindex, nofollow` until cutover; this also protects non-HTML preview responses.
+3. Use this build command, in order, and leave the deploy command empty:
+
+   ```sh
+   composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader
+   corepack enable
+   pnpm install --frozen-lockfile
+   pnpm build
+   php artisan optimize
+   php please stache:warm
+   ```
+
+   Configure the web server's full-measure cache rewrite behavior as described in
+   [Statamic static caching](https://statamic.dev/static-caching). Do not put
+   `php please static:warm` in the build: a first build cannot warm an unreachable URL.
+4. Verify preview HTML includes noindex/nofollow, robots disallows all, non-HTML
+   responses carry the robots header, and `/cp` returns 404.
+5. At cutover, with Aidan's go-ahead for that site, follow the MCP
+   `add-custom-domain` skill with `cloudflare_strategy: dns_proxy`,
+   `allow_downtime: false`, and `www_redirect: www_to_root`. Add Cloud's
+   `_acme-challenge` CNAMEs as **DNS-only** and wait for SSL verification.
+   Keep those records DNS-only permanently for certificate renewal.
+6. Set `SITE_ENV=production`, set `APP_URL` to the production HTTPS apex,
+   restore the response-header robots tag to `index, follow`, and deploy.
+   Then switch the apex and `www` to proxied CNAMEs targeting `to.laravel.cloud`.
+   Follow workspace DNS guardrails: export before changes, verify and record after;
+   Aidan handles DNS when the zone is outside the authorized account.
+7. Turn off Cloud's vanity domain and remove any client preview hostname with
+   Aidan's go-ahead. Verify the certificate, HTTP and www redirects, live URLs,
+   sitemap, form feedback and absence of production noindex directives.
 
 Only production may be indexable. Preview environments use their own URL and
 independent caches. This template has no GitHub Actions deployment job.

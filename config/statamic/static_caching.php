@@ -64,7 +64,9 @@ return [
         'class' => null,
 
         'urls' => [
-            //
+            // Exclude Statamic form pages so post-submit success and validation
+            // feedback renders instead of cached HTML (or use {{ nocache }}).
+            // '/contact',
         ],
 
     ],

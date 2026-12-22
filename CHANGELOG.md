@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Document form-cache exclusions and the pilot-proven Laravel Cloud build,
+  preview robots header and DNS-proxied cutover sequence.
+
 - Remove the duplicate SEO-addon removal CI job and preview HTML/cache, robots
   and editor-noindex tests; retain uncached 404 and public CP/Pro checks.
 - Remove Lighthouse from CI; run it by hand per workspace docs/testing.md.

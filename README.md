@@ -125,12 +125,10 @@ sitemap URL through the test kernel and require HTTP 200. Keep it: `static:warm`
 can exit successfully even when an individual request failed. Fixture tests also
 check rendered metadata, canonicals and the 404 response.
 
-The shared CI builds assets, audits Composer, runs Pint/Pest, warms the full cache
-and verifies preview protection. Production runs Unlighthouse with a budget of 90.
-Two additional jobs physically remove SEO Pro and its layout tag in disposable
-checkouts, then repeat preview/production protection checks. These tests inspect
-real HTML cache files. The editor-specific noindex assertion is skipped only in
-the addon-free jobs. CP and Pro are disabled in ordinary tests.
+The shared CI runs Composer audit, Pint, Pest, the frontend build and the
+static-cache preview-protection check in preview and production modes. CP and Pro
+are disabled in ordinary tests. Lighthouse runs by hand for migration and
+production checks per the workspace [docs/testing.md](../../docs/testing.md).
 
 To reproduce the authenticated CP Git integration proof locally:
 

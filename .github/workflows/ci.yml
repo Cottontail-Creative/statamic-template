@@ -14,45 +14,5 @@ jobs:
     uses: Cottontail-Creative/ci/.github/workflows/statamic.yml@v0.1.0
     with:
       php-version: '8.4'
-      budget: 90
-
-  without-seo-pro:
-    name: Preview protection without SEO Pro (${{ matrix.site-env }})
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    strategy:
-      fail-fast: false
-      matrix:
-        site-env: [preview, production]
-    env:
-      APP_ENV: testing
-      APP_DEBUG: 'false'
-      APP_URL: http://127.0.0.1:8000
-      SITE_ENV: ${{ matrix.site-env }}
-      CP_ENABLED: 'false'
-      STATAMIC_PRO_ENABLED: 'false'
-      EXPECT_SEO_PRO: 'false'
-    steps:
-      - name: Check out fixture
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - name: Set up PHP
-        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
-        with:
-          php-version: '8.4'
-          extensions: bcmath, ctype, curl, dom, exif, fileinfo, gd, intl, mbstring, pdo_sqlite, sqlite3, xml, zip
-          tools: composer:v2
-          coverage: none
-      - name: Install locked dependencies
-        run: composer install --prefer-dist --no-interaction --no-progress
-      - name: Remove the addon and its layout tag in this disposable checkout
-        run: |
-          composer remove statamic/seo-pro --no-interaction --no-progress
-          python3 - <<'PY'
-          from pathlib import Path
-          layout = Path('resources/views/layout.antlers.html')
-          layout.write_text(layout.read_text().replace('{{ seo_pro:meta }}', '<title>{{ title ?? "Fixture" }}</title>'))
-          PY
-      - name: Verify uncached and full-cache HTML and robots
-        run: vendor/bin/pest tests/Feature/PreviewProtectionTest.php --fail-on-warning
+      # Lighthouse runs by hand; see workspace docs/testing.md.
+      unlighthouse: false

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 1.1.0 - 2026-12-22
+
 - Add a standard privacy policy page at `/privacy`, linked from a new layout
   footer, filled in from the `privacy` global set (owner name, contact page
   URL, effective date, contact form and Turnstile toggles). The analytics

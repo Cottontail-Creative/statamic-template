@@ -1,0 +1,51 @@
+title: Privacy
+tabs:
+  main:
+    display: Main
+    sections:
+      -
+        display: Owner
+        instructions: 'Who is responsible for this website. The privacy policy page fills itself in from these values.'
+        fields:
+          -
+            handle: owner_name
+            field:
+              type: text
+              display: 'Owner name'
+              instructions: 'The person or business responsible for the site, as it should read in the policy. Nothing else on the page names the owner.'
+              validate:
+                - required
+          -
+            handle: contact_url
+            field:
+              type: text
+              display: 'Contact page URL'
+              instructions: 'Where visitors reach you, for example /contact. The policy links here instead of printing an email address.'
+              validate:
+                - required
+          -
+            handle: effective_date
+            field:
+              type: date
+              display: 'Effective date'
+              instructions: 'Shown at the top of the policy. Update it whenever the policy changes.'
+              validate:
+                - required
+      -
+        display: Services
+        instructions: 'Turn on the services this site actually uses. The policy only describes the ones that are on. Analytics is described automatically when a GA4 measurement ID is configured.'
+        fields:
+          -
+            handle: uses_contact_form
+            field:
+              type: toggle
+              display: 'Contact form'
+              instructions: 'The site has a form that sends messages to the owner.'
+              default: false
+          -
+            handle: uses_turnstile
+            field:
+              type: toggle
+              display: 'Cloudflare Turnstile'
+              instructions: 'Forms are protected by Cloudflare Turnstile.'
+              default: false

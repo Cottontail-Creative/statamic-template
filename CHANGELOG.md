@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Add a standard privacy policy page at `/privacy`, linked from a new layout
+  footer, filled in from the `privacy` global set (owner name, contact page
+  URL, effective date, contact form and Turnstile toggles). The analytics
+  section appears only when `services.google_analytics.measurement_id` is
+  configured; sections for unused services disappear, and no email address is
+  ever printed. Covered by Pest feature tests.
+
 ## 1.0.0 - 2026-12-22
 
 - Use statamic-kit `^1.0.0` and ci `v1.0.0`, the post-pilot stable kits.

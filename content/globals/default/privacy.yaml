@@ -1,0 +1,5 @@
+owner_name: 'Example Owner'
+contact_url: /about
+effective_date: '2026-12-22'
+uses_contact_form: true
+uses_turnstile: true

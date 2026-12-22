@@ -2,7 +2,7 @@
 
 A minimal, unstyled Statamic 6 site using the [Cottontail Statamic kit](https://github.com/Cottontail-Creative/statamic-kit).
 It starts with home `/`, a content page `/about`, one dated entry `/blog/welcome`,
-and a custom 404. Tailwind is installed through Vite; the fixture has no component
+a privacy policy at `/privacy` and a custom 404. Tailwind is installed through Vite; the fixture has no component
 library, design tokens or client-side behavior. SEO Pro supplies metadata and the sitemap.
 
 This repository is a GitHub template: copying it creates an independent site.
@@ -142,6 +142,36 @@ save, and checks the pushed commit and `[BOT]` deploy early exit. It prints the
 disposable paths and commit evidence and leaves them for inspection. It does not
 push to GitHub or change the source checkout. Run it through this script, not by
 invoking the Integration test directly. Ordinary Pest runs exclude that directory.
+
+## Privacy policy
+
+`/privacy` is a standard privacy policy, written in plain English and linked from
+the layout footer. The entry is `content/collections/pages/privacy.md` and the
+text lives in `resources/views/privacy.antlers.html`. Nothing in it names a
+business: each site fills in the `privacy` global set (CP: **Globals → Privacy**,
+file: `content/globals/default/privacy.yaml`, blueprint:
+`resources/blueprints/globals/privacy.yaml`).
+
+| Field | What to enter |
+| --- | --- |
+| `owner_name` | The person or business responsible for the site, as the policy should name it |
+| `contact_url` | The page visitors use to reach the owner, for example `/contact`. The policy links here; it never prints an email address |
+| `effective_date` | The date the policy took effect. Update it whenever the text changes |
+| `uses_contact_form` | On when the site has a form that sends messages to the owner |
+| `uses_turnstile` | On when forms are protected by Cloudflare Turnstile |
+
+Sections for services that are off disappear. The analytics section (Google
+Analytics in the automatic-collection, cookies, providers, retention and
+opt-out text) appears only when the `services.google_analytics.measurement_id`
+config value is set; the template's analytics setup fills it from the
+`GA4_MEASUREMENT_ID` environment variable, so previews and sites without an ID
+never mention analytics. The page reads nothing from the request, so it is safe
+under full-measure static caching. SEO Pro takes its title from the entry and its
+description from `seo.description`. The fixture values (`Example Owner`, a
+contact URL of `/about`) are placeholders: replace them before cutover. Review
+the text with the client; the page does not add a cookie-consent banner.
+`tests/Feature/PrivacyPolicyTest.php` checks that the page renders, that each
+section toggles, and that no email address appears.
 
 ## Forms and full-measure caching
 

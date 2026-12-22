@@ -13,7 +13,7 @@ it('serves every page published in the SEO Pro sitemap', function () {
         ->map(fn ($url) => parse_url((string) $url, PHP_URL_PATH) ?: '/')
         ->sort()->values()->all();
 
-    expect($paths)->toBe(['/', '/about', '/blog/welcome']);
+    expect($paths)->toBe(['/', '/about', '/blog/welcome', '/privacy']);
 });
 
 it('renders fixture content and SEO Pro metadata', function (string $path, string $title, string $description) {
@@ -33,6 +33,7 @@ it('renders fixture content and SEO Pro metadata', function (string $path, strin
     ['/', 'Home', 'A minimal Statamic fixture with a content page and a blog entry.'],
     ['/about', 'About', 'About this unstyled Statamic template and its fixture content.'],
     ['/blog/welcome', 'Welcome to the blog', 'The first fixture blog entry demonstrates dated content in Statamic.'],
+    ['/privacy', 'Privacy policy', 'How this website collects, uses and protects information about its visitors.'],
 ]);
 
 it('renders the custom missing-page response with a 404 status', function () {

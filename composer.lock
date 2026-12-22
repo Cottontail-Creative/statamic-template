@@ -2208,16 +2208,16 @@
         },
         {
             "name": "league/commonmark",
-            "version": "2.10.15",
+            "version": "2.11.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thephpleague/commonmark.git",
-                "reference": "6834fd5fd833f721fdfe2786b91a06516a47acd9"
+                "reference": "8e4f42619bc20a38add5d6b901420d5fea19b98d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/6834fd5fd833f721fdfe2786b91a06516a47acd9",
-                "reference": "6834fd5fd833f721fdfe2786b91a06516a47acd9",
+                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/8e4f42619bc20a38add5d6b901420d5fea19b98d",
+                "reference": "8e4f42619bc20a38add5d6b901420d5fea19b98d",
                 "shasum": ""
             },
             "require": {
@@ -2254,7 +2254,7 @@
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-main": "2.11-dev"
+                    "dev-main": "2.12-dev"
                 }
             },
             "autoload": {
@@ -2307,8 +2307,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-18T04:09:16+00:00",
-            "published-time": "2026-12-18T04:16:28+00:00"
+            "time": "2026-12-22T01:44:06+00:00",
+            "published-time": "2026-12-22T01:50:10+00:00"
         },
         {
             "name": "league/config",
@@ -4935,16 +4935,16 @@
         },
         {
             "name": "rhukster/dom-sanitizer",
-            "version": "1.0.21",
+            "version": "1.0.22",
             "source": {
                 "type": "git",
                 "url": "https://github.com/rhukster/dom-sanitizer.git",
-                "reference": "d2b9b9bfe23a0bcfc6cec2d74ed069da239a5ab8"
+                "reference": "56e7f26f0932da7cb946d9d751c88200ff3e6eb0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/rhukster/dom-sanitizer/zipball/d2b9b9bfe23a0bcfc6cec2d74ed069da239a5ab8",
-                "reference": "d2b9b9bfe23a0bcfc6cec2d74ed069da239a5ab8",
+                "url": "https://api.github.com/repos/rhukster/dom-sanitizer/zipball/56e7f26f0932da7cb946d9d751c88200ff3e6eb0",
+                "reference": "56e7f26f0932da7cb946d9d751c88200ff3e6eb0",
                 "shasum": ""
             },
             "require": {
@@ -4974,10 +4974,10 @@
             "description": "A simple but effective DOM/SVG/MathML Sanitizer for PHP 7.4+",
             "support": {
                 "issues": "https://github.com/rhukster/dom-sanitizer/issues",
-                "source": "https://github.com/rhukster/dom-sanitizer/tree/1.0.21"
+                "source": "https://github.com/rhukster/dom-sanitizer/tree/1.0.22"
             },
-            "time": "2026-12-06T00:21:54+00:00",
-            "published-time": "2026-12-06T00:26:09+00:00"
+            "time": "2026-12-21T17:22:44+00:00",
+            "published-time": "2026-12-21T17:30:05+00:00"
         },
         {
             "name": "scrivo/highlight.php",

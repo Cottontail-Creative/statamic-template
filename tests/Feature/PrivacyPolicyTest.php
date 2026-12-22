@@ -5,6 +5,11 @@ use Statamic\Facades\GlobalSet;
 
 const GA4_MEASUREMENT_ID_CONFIG = 'services.google_analytics.measurement_id';
 
+beforeEach(function () {
+    // Render changes to globals and config between requests instead of reusing cached HTML.
+    config(['statamic.static_caching.strategy' => null]);
+});
+
 /**
  * Override the privacy global set's values in memory for this test only.
  */

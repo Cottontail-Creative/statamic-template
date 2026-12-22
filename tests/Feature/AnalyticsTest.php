@@ -4,6 +4,11 @@ use Illuminate\Testing\TestResponse;
 
 const GA4_GTAG_SRC = 'https://www.googletagmanager.com/gtag/js?id=';
 
+beforeEach(function () {
+    // Render each request with this test's settings, even when CI enables full caching.
+    config(['statamic.static_caching.strategy' => null]);
+});
+
 function analyticsPage(): TestResponse
 {
     return test()->withoutVite()->get('/')->assertOk();

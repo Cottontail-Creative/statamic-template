@@ -8,6 +8,13 @@
   section appears only when `services.google_analytics.measurement_id` is
   configured; sections for unused services disappear, and no email address is
   ever printed. Covered by Pest feature tests.
+- Add an optional GA4 partial (`resources/views/partials/analytics.antlers.html`,
+  included in the layout head) that emits gtag.js only when
+  `cottontail-kit.site_env` is exactly `production` and
+  `services.google_analytics.measurement_id` (env `GA4_MEASUREMENT_ID`) is set.
+  It is gated on `SITE_ENV`, not `APP_ENV`, so Laravel Cloud previews, which
+  run with `APP_ENV=production`, emit nothing. The ID is escaped. Covered by
+  Pest feature tests.
 
 ## 1.0.0 - 2026-12-22
 

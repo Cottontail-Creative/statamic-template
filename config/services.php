@@ -35,4 +35,11 @@ return [
         ],
     ],
 
+    // Google Analytics 4. Leave the ID empty to emit no analytics at all. The
+    // tag only renders when SITE_ENV is exactly "production" (see the
+    // analytics partial); previews stay untracked even with an ID set.
+    'google_analytics' => [
+        'measurement_id' => env('GA4_MEASUREMENT_ID'),
+    ],
+
 ];

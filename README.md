@@ -72,6 +72,7 @@ Crawler directives do not replace access control.
 | Variable | Local editing | Public runtime | Forge editing CP |
 | --- | --- | --- | --- |
 | `SITE_ENV` | `preview` | `preview` until approved cutover; then `production` | `preview` |
+| `GA4_MEASUREMENT_ID` | Empty | The site's GA4 measurement ID, or empty for no analytics; only rendered when `SITE_ENV=production` | Empty |
 | `APP_ENV` | `local` | `production` | `production` |
 | `APP_DEBUG` | `true` | `false` | `false` |
 | `APP_URL` | Local origin | Actual public origin, including Cloud's preview origin before cutover | CP origin |
@@ -163,15 +164,38 @@ file: `content/globals/default/privacy.yaml`, blueprint:
 Sections for services that are off disappear. The analytics section (Google
 Analytics in the automatic-collection, cookies, providers, retention and
 opt-out text) appears only when the `services.google_analytics.measurement_id`
-config value is set; the template's analytics setup fills it from the
-`GA4_MEASUREMENT_ID` environment variable, so previews and sites without an ID
-never mention analytics. The page reads nothing from the request, so it is safe
+config value is set, which the [Analytics](#analytics) setup fills from the
+`GA4_MEASUREMENT_ID` environment variable, so sites without an ID never mention
+analytics. The page reads nothing from the request, so it is safe
 under full-measure static caching. SEO Pro takes its title from the entry and its
 description from `seo.description`. The fixture values (`Example Owner`, a
 contact URL of `/about`) are placeholders: replace them before cutover. Review
 the text with the client; the page does not add a cookie-consent banner.
 `tests/Feature/PrivacyPolicyTest.php` checks that the page renders, that each
 section toggles, and that no email address appears.
+
+## Analytics
+
+`resources/views/partials/analytics.antlers.html`, included in the layout
+`<head>`, emits the standard Google Analytics 4 tag: the async `gtag.js` script
+plus the inline `dataLayer` / `gtag('js')` / `gtag('config', ID)` snippet. It
+renders only when both hold:
+
+- `cottontail-kit.site_env` is exactly `production` (the kit's reading of
+  `SITE_ENV`), and
+- `services.google_analytics.measurement_id` is non-empty. `config/services.php`
+  fills it from `GA4_MEASUREMENT_ID`.
+
+The gate is `SITE_ENV`, never `APP_ENV`: Laravel Cloud previews run with
+`APP_ENV=production`, so an `APP_ENV` check would track every preview visit.
+Previews, the Forge CP and local work emit nothing even with an ID set, and a
+production site without an ID emits nothing. The ID is escaped in both the
+script URL and the inline snippet. The partial reads config only, so it is safe
+under full-measure caching; clear cached config and static HTML after changing
+either variable. Set `GA4_MEASUREMENT_ID` through deployment secrets, and expect
+the privacy policy's analytics section to appear with it.
+`tests/Feature/AnalyticsTest.php` covers production with an ID, previews with
+`APP_ENV=production`, production without an ID and escaping.
 
 ## Forms and full-measure caching
 

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "361230d8cabdbceb2b7070a9936b2ca2",
+    "content-hash": "8b3327cb076d471210d5487a3f0a218c",
     "packages": [
         {
             "name": "ajthinking/archetype",
@@ -343,16 +343,16 @@
         },
         {
             "name": "cottontail/statamic-kit",
-            "version": "v0.1.0",
+            "version": "v1.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Cottontail-Creative/statamic-kit.git",
-                "reference": "e923de2859e0ff855decaa933e10cb5ed0f6c2fc"
+                "reference": "a742f18def52aab163ed8b4487ee388892a85cee"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Cottontail-Creative/statamic-kit/zipball/e923de2859e0ff855decaa933e10cb5ed0f6c2fc",
-                "reference": "e923de2859e0ff855decaa933e10cb5ed0f6c2fc",
+                "url": "https://api.github.com/repos/Cottontail-Creative/statamic-kit/zipball/a742f18def52aab163ed8b4487ee388892a85cee",
+                "reference": "a742f18def52aab163ed8b4487ee388892a85cee",
                 "shasum": ""
             },
             "require": {
@@ -400,10 +400,10 @@
             ],
             "description": "Shared configuration, preview protection and testing for Cottontail Statamic sites.",
             "support": {
-                "source": "https://github.com/Cottontail-Creative/statamic-kit/tree/v0.1.0",
+                "source": "https://github.com/Cottontail-Creative/statamic-kit/tree/v1.0.0",
                 "issues": "https://github.com/Cottontail-Creative/statamic-kit/issues"
             },
-            "time": "2026-12-20T10:22:36+00:00"
+            "time": "2026-12-22T20:19:20+00:00"
         },
         {
             "name": "dasprid/enum",
@@ -1512,16 +1512,16 @@
         },
         {
             "name": "intervention/gif",
-            "version": "5.0.4",
+            "version": "5.0.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Intervention/gif.git",
-                "reference": "57ac1419481ef1120d5360737a3c7c2a2c96c481"
+                "reference": "4272dd31ce84d6f31c31ff6c7e6b63092fe84336"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Intervention/gif/zipball/57ac1419481ef1120d5360737a3c7c2a2c96c481",
-                "reference": "57ac1419481ef1120d5360737a3c7c2a2c96c481",
+                "url": "https://api.github.com/repos/Intervention/gif/zipball/4272dd31ce84d6f31c31ff6c7e6b63092fe84336",
+                "reference": "4272dd31ce84d6f31c31ff6c7e6b63092fe84336",
                 "shasum": ""
             },
             "require": {
@@ -1559,7 +1559,7 @@
             ],
             "support": {
                 "issues": "https://github.com/Intervention/gif/issues",
-                "source": "https://github.com/Intervention/gif/tree/5.0.4"
+                "source": "https://github.com/Intervention/gif/tree/5.0.5"
             },
             "funding": [
                 {
@@ -1575,8 +1575,8 @@
                     "type": "ko_fi"
                 }
             ],
-            "time": "2026-12-19T14:28:40+00:00",
-            "published-time": "2026-12-19T14:30:21+00:00"
+            "time": "2026-12-19T15:06:42+00:00",
+            "published-time": "2026-12-20T08:49:16+00:00"
         },
         {
             "name": "intervention/image",
@@ -1784,16 +1784,16 @@
         },
         {
             "name": "laravel/framework",
-            "version": "v13.48.0",
+            "version": "v13.49.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/laravel/framework.git",
-                "reference": "f0d2a18ff7f856fc4b7a3a902af1829aa1b5c29f"
+                "reference": "c784622ee7ca60c909fe97bd02acbd26bc1df6ac"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laravel/framework/zipball/f0d2a18ff7f856fc4b7a3a902af1829aa1b5c29f",
-                "reference": "f0d2a18ff7f856fc4b7a3a902af1829aa1b5c29f",
+                "url": "https://api.github.com/repos/laravel/framework/zipball/c784622ee7ca60c909fe97bd02acbd26bc1df6ac",
+                "reference": "c784622ee7ca60c909fe97bd02acbd26bc1df6ac",
                 "shasum": ""
             },
             "require": {
@@ -2013,8 +2013,8 @@
                 "issues": "https://github.com/laravel/framework/issues",
                 "source": "https://github.com/laravel/framework"
             },
-            "time": "2026-12-16T15:02:24+00:00",
-            "published-time": "2026-12-16T15:02:34+00:00"
+            "time": "2026-12-22T15:23:42+00:00",
+            "published-time": "2026-12-22T15:23:52+00:00"
         },
         {
             "name": "laravel/prompts",
@@ -3174,16 +3174,16 @@
         },
         {
             "name": "nesbot/carbon",
-            "version": "3.16.0",
+            "version": "3.16.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/CarbonPHP/carbon.git",
-                "reference": "17cc63d03fd9ccef4e72e5c6f9bfe884f3d3467c"
+                "reference": "c4507bf22f272f3d632e77322a5e17a86f1de766"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/CarbonPHP/carbon/zipball/17cc63d03fd9ccef4e72e5c6f9bfe884f3d3467c",
-                "reference": "17cc63d03fd9ccef4e72e5c6f9bfe884f3d3467c",
+                "url": "https://api.github.com/repos/CarbonPHP/carbon/zipball/c4507bf22f272f3d632e77322a5e17a86f1de766",
+                "reference": "c4507bf22f272f3d632e77322a5e17a86f1de766",
                 "shasum": ""
             },
             "require": {
@@ -3272,8 +3272,8 @@
                     "type": "opencollective"
                 }
             ],
-            "time": "2026-12-17T21:43:21+00:00",
-            "published-time": "2026-12-17T21:57:37+00:00"
+            "time": "2026-12-21T21:25:25+00:00",
+            "published-time": "2026-12-21T21:38:54+00:00"
         },
         {
             "name": "nette/schema",

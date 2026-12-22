@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 1.0.0 - 2026-12-22
+
+- Use statamic-kit `^1.0.0` and ci `v1.0.0`, the post-pilot stable kits.
+
 - Document form-cache exclusions and the pilot-proven Laravel Cloud build,
   preview robots header and DNS-proxied cutover sequence.
 

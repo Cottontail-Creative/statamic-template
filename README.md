@@ -308,8 +308,8 @@ been executed. No addon swap should change the kit's preview behavior.
 
 The Composer repository entry includes both `type: vcs` and the name
 `cottontail/statamic-kit`, which lets Renovate identify the public Git dependency.
-The kit constraint is `^0.1.0`, with its resolved release recorded in
-`composer.lock`; shared CI uses the exact `@v0.1.0` tag. No tokens are needed to
+The kit constraint is `^1.0.0`, with its resolved release recorded in
+`composer.lock`; shared CI uses the exact `@v1.0.0` tag. No tokens are needed to
 install the public kit. Keep Composer's stable minimum stability and update the
 lockfile when changing the kit constraint.
 
